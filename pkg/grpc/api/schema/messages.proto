@@ -436,6 +436,7 @@ message GetEstimationFeeRequest {
   CurrencyIdentity CurrencyIdentifier = 2;
   AddressIdentity AddressToIdentifier = 3;
   uint64 Amount = 4;
+  WalletIdentity WalletIdentifier = 5;
 }
 
 message GetEstimationFeeResponse {

@@ -3787,6 +3787,7 @@ type GetEstimationFeeRequest struct {
 	CurrencyIdentifier  *CurrencyIdentity      `protobuf:"bytes,2,opt,name=CurrencyIdentifier,proto3" json:"CurrencyIdentifier,omitempty"`
 	AddressToIdentifier *AddressIdentity       `protobuf:"bytes,3,opt,name=AddressToIdentifier,proto3" json:"AddressToIdentifier,omitempty"`
 	Amount              uint64                 `protobuf:"varint,4,opt,name=Amount,proto3" json:"Amount,omitempty"`
+	WalletIdentifier    *WalletIdentity        `protobuf:"bytes,5,opt,name=WalletIdentifier,proto3" json:"WalletIdentifier,omitempty"`
 	unknownFields       protoimpl.UnknownFields
 	sizeCache           protoimpl.SizeCache
 }
@@ -3847,6 +3848,13 @@ func (x *GetEstimationFeeRequest) GetAmount() uint64 {
 		return x.Amount
 	}
 	return 0
+}
+
+func (x *GetEstimationFeeRequest) GetWalletIdentifier() *WalletIdentity {
+	if x != nil {
+		return x.WalletIdentifier
+	}
+	return nil
 }
 
 type GetEstimationFeeResponse struct {
@@ -4876,12 +4884,13 @@ const file_messages_proto_rawDesc = "" +
 	"\x12CurrencyIdentifier\x18\x03 \x01(\v2\x15.api.CurrencyIdentityR\x12CurrencyIdentifier\"\x9f\x01\n" +
 	"\x19GetDepositAddressResponse\x12F\n" +
 	"\x13AddressToIdentifier\x18\x01 \x01(\v2\x14.api.AddressIdentityR\x13AddressToIdentifier\x12:\n" +
-	"\x11NetworkIdentifier\x18\x02 \x01(\x0e2\f.api.NetworkR\x11NetworkIdentifier\"\xfc\x01\n" +
+	"\x11NetworkIdentifier\x18\x02 \x01(\x0e2\f.api.NetworkR\x11NetworkIdentifier\"\xbd\x02\n" +
 	"\x17GetEstimationFeeRequest\x12:\n" +
 	"\x11NetworkIdentifier\x18\x01 \x01(\x0e2\f.api.NetworkR\x11NetworkIdentifier\x12E\n" +
 	"\x12CurrencyIdentifier\x18\x02 \x01(\v2\x15.api.CurrencyIdentityR\x12CurrencyIdentifier\x12F\n" +
 	"\x13AddressToIdentifier\x18\x03 \x01(\v2\x14.api.AddressIdentityR\x13AddressToIdentifier\x12\x16\n" +
-	"\x06Amount\x18\x04 \x01(\x04R\x06Amount\"\xd4\x01\n" +
+	"\x06Amount\x18\x04 \x01(\x04R\x06Amount\x12?\n" +
+	"\x10WalletIdentifier\x18\x05 \x01(\v2\x13.api.WalletIdentityR\x10WalletIdentifier\"\xd4\x01\n" +
 	"\x18GetEstimationFeeResponse\x12:\n" +
 	"\x11NetworkIdentifier\x18\x01 \x01(\x0e2\f.api.NetworkR\x11NetworkIdentifier\x12T\n" +
 	"\x17EstimationFeeIdentifier\x18\x02 \x01(\v2\x1a.api.EstimationFeeIdentityR\x17EstimationFeeIdentifier\x12&\n" +
@@ -5191,38 +5200,39 @@ var file_messages_proto_depIdxs = []int32{
 	0,   // 95: api.GetEstimationFeeRequest.NetworkIdentifier:type_name -> api.Network
 	12,  // 96: api.GetEstimationFeeRequest.CurrencyIdentifier:type_name -> api.CurrencyIdentity
 	18,  // 97: api.GetEstimationFeeRequest.AddressToIdentifier:type_name -> api.AddressIdentity
-	0,   // 98: api.GetEstimationFeeResponse.NetworkIdentifier:type_name -> api.Network
-	14,  // 99: api.GetEstimationFeeResponse.EstimationFeeIdentifier:type_name -> api.EstimationFeeIdentity
-	34,  // 100: api.GetEstimationFeeResponse.FeeInfo:type_name -> api.FeeInfo
-	0,   // 101: api.GetWalletBalanceRequest.NetworkIdentifier:type_name -> api.Network
-	12,  // 102: api.GetWalletBalanceRequest.CurrencyIdentifier:type_name -> api.CurrencyIdentity
-	11,  // 103: api.GetWalletBalanceRequest.WalletIdentifier:type_name -> api.WalletIdentity
-	0,   // 104: api.GetWalletBalanceResponse.NetworkIdentifier:type_name -> api.Network
-	18,  // 105: api.GetWalletBalanceResponse.AddressToIdentifier:type_name -> api.AddressIdentity
-	28,  // 106: api.GetWalletBalanceResponse.BalanceInfo:type_name -> api.Amount
-	0,   // 107: api.GetOrderInfoRequest.NetworkIdentifier:type_name -> api.Network
-	1,   // 108: api.GetOrderInfoRequest.ProviderIdentifier:type_name -> api.Provider
-	15,  // 109: api.GetOrderInfoRequest.OrderIdentifier:type_name -> api.OrderIdentify
-	13,  // 110: api.GetOrderInfoRequest.MerchantIdentifier:type_name -> api.MerchantIdentity
-	37,  // 111: api.GetOrderInfoResponse.OrderInfo:type_name -> api.OrderInfo
-	0,   // 112: api.GetOrderListByLimitAndOffsetRequest.NetworkIdentifier:type_name -> api.Network
-	1,   // 113: api.GetOrderListByLimitAndOffsetRequest.ProviderIdentifier:type_name -> api.Provider
-	13,  // 114: api.GetOrderListByLimitAndOffsetRequest.MerchantIdentifier:type_name -> api.MerchantIdentity
-	37,  // 115: api.GetOrderListByLimitAndOffsetResponse.OrderInfoList:type_name -> api.OrderInfo
-	29,  // 116: api.GetOrderListByTimeRangeRequest.TimeRange:type_name -> api.TimeRangeRequest
-	13,  // 117: api.GetOrderListByTimeRangeRequest.MerchantIdentifier:type_name -> api.MerchantIdentity
-	37,  // 118: api.GetOrderListByTimeRangeResponse.OrderInfoList:type_name -> api.OrderInfo
-	0,   // 119: api.GetEventListRequest.NetworkIdentifier:type_name -> api.Network
-	1,   // 120: api.GetEventListRequest.ProviderIdentifier:type_name -> api.Provider
-	15,  // 121: api.GetEventListRequest.OrderIdentifier:type_name -> api.OrderIdentify
-	13,  // 122: api.GetEventListRequest.MerchantIdentifier:type_name -> api.MerchantIdentity
-	38,  // 123: api.GetEventListResponse.EventInfoList:type_name -> api.EventInformation
-	31,  // 124: api.BcTxInfo.OperationsEntry.value:type_name -> api.OperationsList
-	125, // [125:125] is the sub-list for method output_type
-	125, // [125:125] is the sub-list for method input_type
-	125, // [125:125] is the sub-list for extension type_name
-	125, // [125:125] is the sub-list for extension extendee
-	0,   // [0:125] is the sub-list for field type_name
+	11,  // 98: api.GetEstimationFeeRequest.WalletIdentifier:type_name -> api.WalletIdentity
+	0,   // 99: api.GetEstimationFeeResponse.NetworkIdentifier:type_name -> api.Network
+	14,  // 100: api.GetEstimationFeeResponse.EstimationFeeIdentifier:type_name -> api.EstimationFeeIdentity
+	34,  // 101: api.GetEstimationFeeResponse.FeeInfo:type_name -> api.FeeInfo
+	0,   // 102: api.GetWalletBalanceRequest.NetworkIdentifier:type_name -> api.Network
+	12,  // 103: api.GetWalletBalanceRequest.CurrencyIdentifier:type_name -> api.CurrencyIdentity
+	11,  // 104: api.GetWalletBalanceRequest.WalletIdentifier:type_name -> api.WalletIdentity
+	0,   // 105: api.GetWalletBalanceResponse.NetworkIdentifier:type_name -> api.Network
+	18,  // 106: api.GetWalletBalanceResponse.AddressToIdentifier:type_name -> api.AddressIdentity
+	28,  // 107: api.GetWalletBalanceResponse.BalanceInfo:type_name -> api.Amount
+	0,   // 108: api.GetOrderInfoRequest.NetworkIdentifier:type_name -> api.Network
+	1,   // 109: api.GetOrderInfoRequest.ProviderIdentifier:type_name -> api.Provider
+	15,  // 110: api.GetOrderInfoRequest.OrderIdentifier:type_name -> api.OrderIdentify
+	13,  // 111: api.GetOrderInfoRequest.MerchantIdentifier:type_name -> api.MerchantIdentity
+	37,  // 112: api.GetOrderInfoResponse.OrderInfo:type_name -> api.OrderInfo
+	0,   // 113: api.GetOrderListByLimitAndOffsetRequest.NetworkIdentifier:type_name -> api.Network
+	1,   // 114: api.GetOrderListByLimitAndOffsetRequest.ProviderIdentifier:type_name -> api.Provider
+	13,  // 115: api.GetOrderListByLimitAndOffsetRequest.MerchantIdentifier:type_name -> api.MerchantIdentity
+	37,  // 116: api.GetOrderListByLimitAndOffsetResponse.OrderInfoList:type_name -> api.OrderInfo
+	29,  // 117: api.GetOrderListByTimeRangeRequest.TimeRange:type_name -> api.TimeRangeRequest
+	13,  // 118: api.GetOrderListByTimeRangeRequest.MerchantIdentifier:type_name -> api.MerchantIdentity
+	37,  // 119: api.GetOrderListByTimeRangeResponse.OrderInfoList:type_name -> api.OrderInfo
+	0,   // 120: api.GetEventListRequest.NetworkIdentifier:type_name -> api.Network
+	1,   // 121: api.GetEventListRequest.ProviderIdentifier:type_name -> api.Provider
+	15,  // 122: api.GetEventListRequest.OrderIdentifier:type_name -> api.OrderIdentify
+	13,  // 123: api.GetEventListRequest.MerchantIdentifier:type_name -> api.MerchantIdentity
+	38,  // 124: api.GetEventListResponse.EventInfoList:type_name -> api.EventInformation
+	31,  // 125: api.BcTxInfo.OperationsEntry.value:type_name -> api.OperationsList
+	126, // [126:126] is the sub-list for method output_type
+	126, // [126:126] is the sub-list for method input_type
+	126, // [126:126] is the sub-list for extension type_name
+	126, // [126:126] is the sub-list for extension extendee
+	0,   // [0:126] is the sub-list for field type_name
 }
 
 func init() { file_messages_proto_init() }

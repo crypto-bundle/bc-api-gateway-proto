@@ -881,6 +881,7 @@ Identity response messages
 | CurrencyIdentifier | [CurrencyIdentity](#api-CurrencyIdentity) |  |  |
 | AddressToIdentifier | [AddressIdentity](#api-AddressIdentity) |  |  |
 | Amount | [uint64](#uint64) |  |  |
+| WalletIdentifier | [WalletIdentity](#api-WalletIdentity) |  |  |
 
 
 
